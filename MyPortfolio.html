@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shahzam | Innovative Solutions</title>
+    
+    <!-- Custom Favicon (S Logo) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b0e14'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='44' fill='url(%23grad)'%3ES%3C/text%3E%3C/svg%3E">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Animation Library (AOS) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* --- 1. CSS VARIABLES & THEMING --- */
+        :root {
+            /* Dark Theme (Default) */
+            --bg-color: #0b0e14;
+            --surface-color: rgba(30, 41, 59, 0.7);
+            --text-primary: #ffffff;
+            --text-secondary: #94a3b8;
+            --accent-color: #3b82f6; /* Blue */
+            --accent-glow: #8b5cf6; /* Purple */
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --gradient-text: linear-gradient(to right, #3b82f6, #8b5cf6);
+            --gradient-btn: linear-gradient(45deg, #3b82f6, #8b5cf6, #3b82f6);
+            --nav-bg: rgba(11, 14, 20, 0.85);
+            --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Light Theme Override */
+        body.light-mode {
+            --bg-color: #f8fafc;
+            --surface-color: rgba(255, 255, 255, 0.8);
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --accent-color: #2563eb;
+            --accent-glow: #7c3aed;
+            --glass-border: rgba(0, 0, 0, 0.05);
+            --gradient-text: linear-gradient(to right, #2563eb, #7c3aed);
+            --gradient-btn: linear-gradient(45deg, #2563eb, #7c3aed, #2563eb);
+            --nav-bg: rgba(248, 250, 252, 0.85);
+            --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        /* --- 2. GLOBAL UTILITIES --- */
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-color); }
+        ::-webkit-scrollbar-thumb { background: var(--accent-color); border-radius: 4px; }
+
+        /* Typography */
+        h1, h2, h3 { font-weight: 800; letter-spacing: -0.5px; }
+        .gradient-text {
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 4rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .section-title::after {
+            content: '';
+            width: 60px;
+            height: 4px;
+            background: var(--gradient-text);
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        /* --- BUTTONS ANIMATIONS --- */
+        .btn {
+            display: inline-block;
+            padding: 14px 35px;
+            background: var(--gradient-btn);
+            background-size: 200% auto;
+            color: white;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.4s ease;
+            position: relative;
+            z-index: 1;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.3);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            background-position: right center; /* shift gradient */
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(59, 130, 246, 0.5);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--accent-color);
+            color: var(--text-primary);
+            overflow: hidden;
+            background-size: 100%;
+            box-shadow: none;
+        }
+        
+        .btn-outline::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 0%; height: 100%;
+            background: var(--accent-color);
+            z-index: -1;
+            transition: width 0.4s ease;
+            border-radius: 50px;
+        }
+
+        .btn-outline:hover {
+            color: white;
+            background-position: 0;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+            border-color: var(--accent-color);
+        }
+        
+        .btn-outline:hover::before {
+            width: 100%;
+        }
+
+        /* --- 3. HEADER & NAV --- */
+        header {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 1.2rem 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--nav-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 1001; /* High z-index to stay above everything */
+            transition: 0.4s;
+        }
+
+        .logo { font-size: 1.8rem; font-weight: 800; z-index: 1002; }
+        .nav-links { display: flex; gap: 2.5rem; align-items: center; }
+        .nav-links a {
+            font-size: 1rem;
+            font-weight: 600;
+            position: relative;
+            opacity: 0.8;
+            transition: 0.3s;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0; height: 2px;
+            bottom: -5px; left: 0;
+            background: var(--accent-color);
+            transition: width 0.3s;
+        }
+        .nav-links a:hover { opacity: 1; color: var(--accent-color); }
+        .nav-links a:hover::after { width: 100%; }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 8px;
+            border-radius: 50%;
+            transition: 0.3s;
+            color: var(--accent-color);
+        }
+        .theme-toggle:hover { background: var(--glass-border); transform: rotate(15deg); }
+
+        /* Mobile Menu Button */
+        .menu-btn { 
+            display: none; 
+            font-size: 1.5rem; 
+            cursor: pointer; 
+            z-index: 1002; /* Above the overlay */
+            transition: transform 0.3s ease;
+        }
+        .menu-btn:hover { color: var(--accent-color); }
+
+        /* --- 4. HERO SECTION (Canvas) --- */
+        #home {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 8%;
+            overflow: hidden;
+        }
+        
+        /* Particle Canvas Layer */
+        #particles-js {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1;
+            opacity: 0.6;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            z-index: 2;
+        }
+        
+        .hero-badge {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--accent-color);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .hero-content h1 {
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+        
+        .hero-content h2 {
+            font-size: 2rem;
+            font-weight: 400;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+        
+        .typewriter { color: var(--accent-color); font-weight: 700; }
+
+        .hero-btns {
+            display: flex; gap: 1.5rem; justify-content: center;
+            margin-top: 2rem;
+        }
+
+        /* --- 5. SERVICES (3D Cards) --- */
+        #services { padding: 6rem 8%; }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .service-card {
+            background: var(--surface-color);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            text-align: center;
+            transition: transform 0.1s; /* Fast transition for JS tilt */
+            transform-style: preserve-3d;
+            box-shadow: var(--shadow);
+        }
+
+        .service-icon {
+            width: 70px; height: 70px;
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.8rem;
+            color: var(--accent-color);
+            transition: 0.3s;
+        }
+        
+        .service-card:hover .service-icon {
+            background: var(--gradient-text);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .service-card h3 { margin-bottom: 1rem; font-size: 1.5rem; }
+        .service-card p { color: var(--text-secondary); line-height: 1.6; }
+
+        /* --- 6. PORTFOLIO --- */
+        #portfolio { padding: 6rem 8%; background: linear-gradient(to bottom, var(--bg-color), rgba(59,130,246,0.03)); }
+        
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: var(--shadow);
+            group: project;
+            cursor: pointer;
+        }
+
+        .project-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .project-overlay {
+            position: absolute;
+            bottom: 0; left: 0; width: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            padding: 2rem;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: 0.4s ease;
+        }
+        
+        .project-card:hover .project-img { transform: scale(1.1); }
+        .project-card:hover .project-overlay { transform: translateY(0); opacity: 1; }
+        
+        .project-tags span {
+            font-size: 0.75rem;
+            background: var(--accent-color);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 12px;
+            margin-right: 5px;
+        }
+        .project-title { color: white; margin: 10px 0 5px; font-size: 1.4rem; }
+        .project-desc { color: #ccc; font-size: 0.9rem; }
+
+        /* --- 7. CONTACT --- */
+        #contact { padding: 6rem 8%; }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 4rem;
+            background: var(--surface-color);
+            border-radius: 30px;
+            border: 1px solid var(--glass-border);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-info {
+            background: var(--gradient-text);
+            padding: 3rem;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .info-item { display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; }
+        .info-item i { font-size: 1.5rem; background: rgba(255,255,255,0.2); padding: 10px; border-radius: 50%; }
+
+        .contact-form { padding: 3rem; }
+        
+        .form-group { position: relative; margin-bottom: 2rem; }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px 0;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid var(--glass-border);
+            color: var(--text-primary);
+            font-size: 1rem;
+            font-family: inherit;
+            outline: none;
+            transition: 0.3s;
+        }
+        
+        .form-input:focus { border-bottom-color: var(--accent-color); }
+        .form-input:focus ~ label, .form-input:valid ~ label {
+            top: -20px; font-size: 0.85rem; color: var(--accent-color);
+        }
+        
+        .form-label {
+            position: absolute;
+            top: 10px; left: 0;
+            color: var(--text-secondary);
+            pointer-events: none;
+            transition: 0.3s ease;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 2rem 8%;
+            text-align: center;
+            border-top: 1px solid var(--glass-border);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* --- RESPONSIVE & MOBILE MENU --- */
+        @media (max-width: 900px) {
+            .hero-content h1 { font-size: 3rem; }
+            .contact-container { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .menu-btn { display: block; color: var(--text-primary); }
+            
+            /* Modern Full Screen Mobile Menu */
+            .nav-links {
+                position: fixed;
+                top: 0; left: 0;
+                width: 100%; height: 100vh;
+                background: var(--bg-color);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 2.5rem;
+                transform: translateY(-100%); /* Start hidden above */
+                transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+                z-index: 1000;
+                /* Glassmorphism for mobile menu background */
+                background: rgba(11, 14, 20, 0.95);
+                backdrop-filter: blur(15px);
+            }
+            
+            /* Light mode specific background */
+            body.light-mode .nav-links {
+                background: rgba(248, 250, 252, 0.95);
+            }
+
+            .nav-links.active { transform: translateY(0); }
+
+            /* Mobile Menu Link Styling */
+            .nav-links a {
+                font-size: 2rem; /* Big Bold Text */
+                font-weight: 700;
+                opacity: 0; /* Hidden before animation */
+                transform: translateY(20px);
+                transition: color 0.3s;
+            }
+
+            .nav-links a:hover {
+                transform: scale(1.1);
+                color: var(--accent-color);
+            }
+
+            /* Staggered Animations for links */
+            .nav-links.active a {
+                animation: fadeUp 0.5s ease forwards;
+            }
+            .nav-links.active a:nth-child(1) { animation-delay: 0.1s; }
+            .nav-links.active a:nth-child(2) { animation-delay: 0.2s; }
+            .nav-links.active a:nth-child(3) { animation-delay: 0.3s; }
+            .nav-links.active a:nth-child(4) { animation-delay: 0.4s; }
+            
+            /* Theme toggle in mobile menu */
+            .nav-links.active .theme-toggle {
+                animation: fadeUp 0.5s ease forwards;
+                animation-delay: 0.5s;
+                opacity: 0;
+                font-size: 1.8rem;
+                background: rgba(255,255,255,0.1);
+                padding: 15px;
+            }
+
+            @keyframes fadeUp {
+                to { opacity: 1; transform: translateY(0); }
+            }
+
+            .hero-content h1 { font-size: 2.5rem; }
+            .hero-btns { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <a href="#" class="logo">SHAH<span class="gradient-text">ZAM</span>.</a>
+        
+        <div class="nav-links">
+            <a href="#home" onclick="closeMenu()">Home</a>
+            <a href="#services" onclick="closeMenu()">Expertise</a>
+            <a href="#portfolio" onclick="closeMenu()">Work</a>
+            <a href="#contact" onclick="closeMenu()">Contact</a>
+            <!-- Theme Toggle Icon -->
+            <div class="theme-toggle" id="theme-btn">
+                <i class="fa-solid fa-moon"></i>
+            </div>
+        </div>
+
+        <div class="menu-btn" id="menu-btn">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home">
+        <!-- Canvas for Particles -->
+        <canvas id="particles-js"></canvas>
+
+        <div class="hero-content" data-aos="fade-up" data-aos-duration="1000">
+            <span class="hero-badge">Welcome to the Future</span>
+            <h1>I am <span class="gradient-text">Shahzam</span></h1>
+            <h2>I specialize in <span class="typewriter"></span></h2>
+            <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+                Merging biological insights with digital precision. Delivering high-end Shopify experiences and complex data solutions.
+            </p>
+            <div class="hero-btns">
+                <a href="#portfolio" class="btn">View Projects</a>
+                <a href="#contact" class="btn btn-outline">Let's Talk</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <h2 class="section-title" data-aos="fade-up">My <span class="gradient-text">Expertise</span></h2>
+        
+        <div class="services-grid">
+            <!-- Card 1 -->
+            <div class="service-card tilt-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="service-icon"><i class="fa-solid fa-dna"></i></div>
+                <h3>Biotechnology</h3>
+                <p>Advanced research analysis, genetic sequencing interpretation, and bridging the gap between wet-lab biology and computational tools.</p>
+            </div>
+            
+            <!-- Card 2 -->
+            <div class="service-card tilt-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="service-icon"><i class="fa-brands fa-shopify"></i></div>
+                <h3>Shopify Design</h3>
+                <p>Building high-conversion e-commerce architectures. Custom Liquid coding, modern UI/UX themes, and seamless payment integration.</p>
+            </div>
+            
+            <!-- Card 3 -->
+            <div class="service-card tilt-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="service-icon"><i class="fa-solid fa-network-wired"></i></div>
+                <h3>Data Extraction</h3>
+                <p>Developing Python-based scrapers to mine complex datasets. Turning raw web data into actionable business intelligence.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio">
+        <h2 class="section-title" data-aos="fade-up">Featured <span class="gradient-text">Work</span></h2>
+        
+        <div class="portfolio-grid">
+            <!-- Project 1 -->
+            <div class="project-card" data-aos="zoom-in" data-aos-delay="100">
+                <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?q=80&w=2070&auto=format&fit=crop" alt="Bio Project" class="project-img">
+                <div class="project-overlay">
+                    <div class="project-tags">
+                        <span>Research</span> <span>Analysis</span>
+                    </div>
+                    <h3 class="project-title">Genomic Data Vis</h3>
+                    <p class="project-desc">Visualizing complex DNA sequencing data for lab reports.</p>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="project-card" data-aos="zoom-in" data-aos-delay="200">
+                <img src="https://images.unsplash.com/photo-1622675363311-ac97f3a9a525?q=80&w=2070&auto=format&fit=crop" alt="Shopify" class="project-img">
+                <div class="project-overlay">
+                    <div class="project-tags">
+                        <span>Shopify</span> <span>E-Commerce</span>
+                    </div>
+                    <h3 class="project-title">Luxe Fashion Store</h3>
+                    <p class="project-desc">A minimal, high-speed Shopify theme with 200% conversion increase.</p>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="project-card" data-aos="zoom-in" data-aos-delay="300">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop" alt="Data" class="project-img">
+                <div class="project-overlay">
+                    <div class="project-tags">
+                        <span>Python</span> <span>Scraping</span>
+                    </div>
+                    <h3 class="project-title">Market Price Bot</h3>
+                    <p class="project-desc">Automated script tracking competitor pricing across 50+ sites.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title" data-aos="fade-up">Get In <span class="gradient-text">Touch</span></h2>
+        
+        <div class="contact-container" data-aos="fade-up">
+            <div class="contact-info">
+                <h3>Let's collaborate</h3>
+                <p style="margin-bottom: 2rem; opacity: 0.9;">Ready to start your next project with me? Send me a message and I will get back to you within 24 hours.</p>
+                
+                <div class="info-item">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>contact@shahzam.com</span>
+                </div>
+                <div class="info-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Remote / Worldwide</span>
+                </div>
+            </div>
+            
+            <form class="contact-form" onsubmit="submitForm(event)">
+                <div class="form-group">
+                    <input type="text" class="form-input" required>
+                    <label class="form-label">Your Name</label>
+                </div>
+                <div class="form-group">
+                    <input type="email" class="form-input" required>
+                    <label class="form-label">Email Address</label>
+                </div>
+                <div class="form-group">
+                    <input type="text" class="form-input" required>
+                    <label class="form-label">Message</label>
+                </div>
+                <button type="submit" class="btn" style="width: 100%">Send Message</button>
+                <p id="form-message" style="margin-top: 1rem; text-align: center;"></p>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Shahzam. Designed with Future Tech.</p>
+        <div style="margin-top: 10px; font-size: 1.2rem;">
+            <i class="fa-brands fa-github" style="margin: 0 10px;"></i>
+            <i class="fa-brands fa-linkedin" style="margin: 0 10px;"></i>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://unpkg.com/typed.js@2.0.16/dist/typed.umd.js"></script>
+    
+    <script>
+        // 1. Initialize Animation Library (AOS)
+        AOS.init({
+            offset: 100,
+            duration: 1000,
+            once: true,
+            easing: 'ease-out-cubic'
+        });
+
+        // 2. Typing Effect (Typed.js)
+        const typed = new Typed('.typewriter', {
+            strings: ['Biotechnology Research.', 'Shopify Development.', 'Data Extraction.'],
+            typeSpeed: 50,
+            backSpeed: 30,
+            backDelay: 2000,
+            loop: true
+        });
+
+        // 3. Dark/Light Theme Toggle
+        const themeBtn = document.getElementById('theme-btn');
+        const body = document.body;
+        const icon = themeBtn.querySelector('i');
+
+        // Check local storage
+        if(localStorage.getItem('theme') === 'light'){
+            body.classList.add('light-mode');
+            icon.classList.remove('fa-moon');
+            icon.classList.add('fa-sun');
+        }
+
+        themeBtn.addEventListener('click', () => {
+            body.classList.toggle('light-mode');
+            
+            if(body.classList.contains('light-mode')){
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'light');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+
+        // 4. Mobile Menu & Toggle Logic
+        const menuBtn = document.getElementById('menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            
+            // Toggle icon shape between bars and X
+            const menuIcon = menuBtn.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-xmark');
+                // Optional: Prevent scrolling when menu is open
+                document.body.style.overflow = 'hidden';
+            } else {
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Function to close menu when a link is clicked
+        function closeMenu() {
+            if (window.innerWidth <= 768) {
+                navLinks.classList.remove('active');
+                const menuIcon = menuBtn.querySelector('i');
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // 5. 3D Tilt Effect for Service Cards
+        const cards = document.querySelectorAll('.tilt-card');
+
+        cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = ((y - centerY) / centerY) * -10; // Max 10deg rotation
+                const rotateY = ((x - centerX) / centerX) * 10;
+
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)';
+            });
+        });
+
+        // 6. Custom Particle Canvas Animation
+        const canvas = document.getElementById('particles-js');
+        const ctx = canvas.getContext('2d');
+        
+        let particlesArray;
+        
+        // Set canvas size
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        class Particle {
+            constructor(x, y, directionX, directionY, size, color) {
+                this.x = x;
+                this.y = y;
+                this.directionX = directionX;
+                this.directionY = directionY;
+                this.size = size;
+                this.color = color;
+            }
+            // Draw individual particle
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
+                ctx.fillStyle = getComputedStyle(document.body).getPropertyValue('--accent-color');
+                ctx.fill();
+            }
+            // Update particle position
+            update() {
+                if (this.x > canvas.width || this.x < 0) this.directionX = -this.directionX;
+                if (this.y > canvas.height || this.y < 0) this.directionY = -this.directionY;
+                this.x += this.directionX;
+                this.y += this.directionY;
+                this.draw();
+            }
+        }
+
+        function initParticles() {
+            particlesArray = [];
+            let numberOfParticles = (canvas.height * canvas.width) / 9000; // Density
+            for (let i = 0; i < numberOfParticles; i++) {
+                let size = (Math.random() * 2) + 1;
+                let x = (Math.random() * ((innerWidth - size * 2) - (size * 2)) + size * 2);
+                let y = (Math.random() * ((innerHeight - size * 2) - (size * 2)) + size * 2);
+                let directionX = (Math.random() * 1) - 0.5;
+                let directionY = (Math.random() * 1) - 0.5;
+                let color = '#3b82f6';
+
+                particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
+            }
+        }
+
+        function connectParticles() {
+            let opacityValue = 1;
+            for (let a = 0; a < particlesArray.length; a++) {
+                for (let b = a; b < particlesArray.length; b++) {
+                    let distance = ((particlesArray[a].x - particlesArray[b].x) * (particlesArray[a].x - particlesArray[b].x)) + 
+                                   ((particlesArray[a].y - particlesArray[b].y) * (particlesArray[a].y - particlesArray[b].y));
+                    
+                    if (distance < (canvas.width/7) * (canvas.height/7)) {
+                        opacityValue = 1 - (distance/20000);
+                        let accentColor = getComputedStyle(document.body).getPropertyValue('--accent-color');
+                        ctx.strokeStyle = accentColor;
+                        ctx.lineWidth = 1;
+                        ctx.globalAlpha = opacityValue * 0.2; // Dim lines
+                        ctx.beginPath();
+                        ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                        ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                        ctx.stroke();
+                        ctx.globalAlpha = 1; // Reset alpha
+                    }
+                }
+            }
+        }
+
+        function animateParticles() {
+            requestAnimationFrame(animateParticles);
+            ctx.clearRect(0, 0, innerWidth, innerHeight);
+            
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+            }
+            connectParticles();
+        }
+
+        // Handle Resize
+        window.addEventListener('resize', () => {
+            canvas.width = innerWidth;
+            canvas.height = innerHeight;
+            initParticles();
+        });
+
+        initParticles();
+        animateParticles();
+
+        // 7. Form Handler
+        function submitForm(e) {
+            e.preventDefault();
+            const msg = document.getElementById('form-message');
+            msg.textContent = "Message sent successfully! (Demo)";
+            msg.style.color = "#4ade80";
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>
